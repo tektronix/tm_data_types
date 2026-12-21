@@ -109,7 +109,7 @@ class WFMFile(AbstractedFile[DATUM_TYPE_VAR], ABC):
         return self._check_metadata(meta_data)
 
     # Reading
-    def read_datum(self) -> DATUM_TYPE_VAR:
+    def read_datum(self) -> DATUM_TYPE_VAR:  # pylint: disable=too-many-locals
         """Unpack a provided .wfm file.
 
         Returns:
@@ -146,6 +146,16 @@ class WFMFile(AbstractedFile[DATUM_TYPE_VAR], ABC):
             return value
 
         remapped = {k: convert_bytes_to_str(v) for k, v in remapped.items()}
+
+        # The waveform label is a dedicated field on WaveformStaticFileInfo, separate from
+        # the tekmeta postamble. Real scope-saved files commonly only populate this field,
+        # so fall back to it when the tekmeta block didn't supply a label.
+        if (
+            formatted_data.file_info is not None
+            and not remapped.get("waveform_label")
+            and (file_info_label := str(formatted_data.file_info.waveform_label))
+        ):
+            remapped["waveform_label"] = file_info_label
 
         # Collect all annotated fields from the class and its parents
         known_fields = set()
