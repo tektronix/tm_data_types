@@ -1,6 +1,6 @@
 annotated-types==0.7.0 ; python_version >= "3.11" and python_version < "3.16"
 beautifulsoup4==4.15.0 ; python_version >= "3.11" and python_version < "3.16"
-black==26.5.1 ; python_version >= "3.11" and python_version < "3.16"
+black==26.10.1 ; python_version >= "3.11" and python_version < "3.16"
 bracex==3.0 ; python_version >= "3.11" and python_version < "3.16"
 certifi==2026.10.19 ; python_version >= "3.11" and python_version < "3.16"
 charset-normalizer==3.4.9 ; python_version >= "3.11" and python_version < "3.16"
