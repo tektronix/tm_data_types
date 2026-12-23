@@ -20,11 +20,6 @@ Valid subsections within a version are:
 
 - Fixed waveform labels set on the scope (stored in the WFM file's `WaveformStaticFileInfo.waveform_label` field) not being read into `waveform.meta_info.waveform_label`, and not being written back to that field when saving a WFM file ([#85](https://github.com/tektronix/tm_data_types/issues/85)).
 
-### Security
-
-- Bumped the `pylint` dev dependency to `4.0.10`, fixing a pickle-deserialization vulnerability (CVE-2026-114608) in its results cache.
-- Documented and ignored unfixable `poetry-audit` findings for `filelock` and `soupsieve`: `safety` pins `filelock<4.0` (all fixes are in `4.3+`), and the first fixed `soupsieve` release requires Python `>=3.11.5`, newer than this project's supported floor.
-
 ---
 
 ## v0.6.0 (2026-11-16)
