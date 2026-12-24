@@ -16,7 +16,9 @@ Valid subsections within a version are:
 
 ## Unreleased
 
-Things to be included in the next release go here.
+### Fixed
+
+- Fixed waveform labels set on the scope (stored in the WFM file's `WaveformStaticFileInfo.waveform_label` field) not being read into `waveform.meta_info.waveform_label`, and not being written back to that field when saving a WFM file ([#85](https://github.com/tektronix/tm_data_types/issues/85)).
 
 ---
 

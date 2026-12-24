@@ -43,7 +43,7 @@ class AbstractedFile(ABC, Generic[DATUM_TYPE_VAR]):
         Returns:
             The instance where the filestream has been created.
         """
-        self.fd = open(self.file_path, self.io_type)  # pylint: disable=unspecified-encoding
+        self.fd = open(self.file_path, self.io_type)
         return self
 
     def __exit__(self, *args: object) -> None:

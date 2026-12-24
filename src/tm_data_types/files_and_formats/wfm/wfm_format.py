@@ -423,6 +423,11 @@ class WfmFormat:  # pylint: disable=too-many-instance-attributes
             zoom_position: Not For Use. A range of min to max zoom position information
             waveform_label: A label to assign to the waveform
         """
+        # when no explicit label was passed, fall back to the metadata the caller has
+        # already set up (e.g. from waveform.meta_info.waveform_label), so the dedicated
+        # WaveformStaticFileInfo.waveform_label field is populated on write as well.
+        if not waveform_label and self.meta_data:
+            waveform_label = str(self.meta_data.get("waveform_label", "") or "")
         if (
             None not in (self.header, self.pixel_map, self.summary_frame_type)
             or not self.curve_buffer

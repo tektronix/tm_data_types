@@ -27,7 +27,7 @@ maintainers = [
 ]
 name = "tm_data_types"
 readme = "README.md"
-requires-python = ">=3.11,<3.16"  # PYTHON VERSION MARKER
+requires-python = ">=3.11.5,<3.16"  # PYTHON VERSION MARKER
 
 [project.urls]
 "Bug Tracker" = "https://github.com/tektronix/tm_data_types/issues"
@@ -70,6 +70,8 @@ classifiers = [
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
   "Operating System :: OS Independent",
+  # TODO: Remove this classifier when Python 3.11 is dropped. Poetry compares "3.11" as exactly 3.11.0, so requires-python >=3.11.5 drops it unless it is listed here.
+  "Programming Language :: Python :: 3.11",
   "Topic :: Scientific/Engineering :: Interface Engine/Protocol Translator",
   "Topic :: Scientific/Engineering",
   "Topic :: System :: Hardware :: Hardware Drivers",
@@ -82,14 +84,12 @@ matplotlib = "^3.8"
 nodeenv = "^1.9.1"
 pip = "^26.0"
 poetry = "^2.2.0"
-poetry-audit-plugin = "^1.0.0"
 poetry-plugin-export = "^1.7.1"
 poetry-pre-commit-plugin = "^0.2.2"
 pre-commit = "^4.2"
-pylint = "4.0.7"
+pylint = "4.0.10"  # CVE-2026-114608 is fixed in 4.0.9+
 pyright = {extras = ["nodejs"], version = "1.1.411"}
 pyroma = "^5.0"
-safety = "~3.7.0"  # TODO: Remove this version pin once the issue with safety is resolved
 tox = "^4.0"
 tox-gh-actions = "^3.1.0"
 twine = "^7.0.0"

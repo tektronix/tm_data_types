@@ -1,0 +1,3 @@
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "Affects every released Pillow version (introduced 0, no fixed version yet); pillow is a transitive dev-only dependency of matplotlib (used for benchmark plotting in tests/benchmark.py), and tm_data_types never calls Pillow's ImageMath, so the vulnerable code path is unreachable. Remove this ignore once Pillow ships a fix."
