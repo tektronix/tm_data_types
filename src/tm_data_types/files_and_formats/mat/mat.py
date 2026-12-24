@@ -1,6 +1,6 @@
 """The file formatting for a .mat file."""
 
-import datetime
+import datetime as dt
 import struct
 
 from abc import abstractmethod
@@ -222,7 +222,7 @@ class MATFile(AbstractedFile, Generic[DATUM_TYPE_VAR]):
         formatted_data = {}
         version = 1.0
         # create the header of the .mat file
-        now = datetime.datetime.now(tz=tzlocal())
+        now = dt.datetime.now(tz=tzlocal())
         if self.product.name != "TEKSCOPE":  # noqa: SIM108
             model = self.product.name
         else:
